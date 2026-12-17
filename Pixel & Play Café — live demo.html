@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel & Play Café — live demo</title>
+<meta name="claude:search" content="An interactive web demo of the Pixel & Play Café management system, a gaming café desktop app. Visitors log in with a sample account, order drinks, reserve tables and game sessions, and pay from a wallet that earns reward points. It looks like a desktop app window in teal and sand colours on a deep teal background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pri:#264653;--sec:#2a9d8f;--acc:#e9c46a;--sand:#f4f1de;--coral:#e76f51;--ground:#1d3a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:#fff;font:16px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header h1 span{color:var(--acc)}
+header p{margin:0;max-width:62ch;color:#cfe3e0}
+.accts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:14px;color:#cfe3e0}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip:hover{background:var(--sec)}
+</style>
+<header>
+  <h1>Pixel <span>&</span> Play Café</h1>
+  <p>A live web version of our Java Swing app for a gaming café: log in, order drinks, book a table or a game session, and pay from a wallet that earns points.</p>
+  <div class="accts">Sample accounts (tap to fill):
+    <button class="chip" data-u="john" data-p="1234">john / 1234</button>
+    <button class="chip" data-u="sara" data-p="1234">sara / 1234</button>
+    <button class="chip" data-u="laila" data-p="6666">laila / 6666</button>
+  </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+.win{background:var(--sand);color:var(--pri);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);max-width:820px;margin:0 auto;position:relative}
+.bar{background:#e8e4cc;display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:14px;color:#4a5b62;border-bottom:1px solid #d8d3b6}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:#e76f51;display:block}.dots i+i{background:var(--acc)}.dots i+i+i{background:var(--sec)}
+.bar b{flex:1;text-align:center;font-weight:600}
+.back{background:none;border:0;color:var(--sec);font-weight:700;cursor:pointer;padding:4px 8px;min-height:32px}
+.view{padding:24px clamp(14px,4vw,32px) 28px;min-height:460px}
+.btn{background:var(--sec);color:#fff;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;min-height:44px;font-weight:600;transition:background .15s}
+.btn:hover{background:var(--acc);color:var(--pri)}.btn:active{background:#c9a548}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h2{font-size:24px;margin:0 0 16px;text-align:center;font-weight:800}
+fieldset{border:2px solid var(--pri);border-radius:8px;padding:14px 16px 18px;margin:0 0 16px}
+legend{font-weight:800;font-size:19px;padding:0 6px}
+label{font-weight:600}
+input,select{font-size:16px;padding:10px 12px;border:1px solid #b9b49a;border-radius:8px;background:#fff;color:var(--pri);width:100%;min-height:44px}
+.form{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid2 .btn{min-height:68px;font-size:16px}
+.welcome{text-align:center;padding-top:20px}
+.logo{font-size:88px;line-height:1;margin:20px 0}
+.welcome h3{font-size:clamp(24px,4vw,32px);margin:0 0 6px}.welcome h3 span{color:var(--coral)}
+.card{border:1px solid var(--sec);border-radius:8px;padding:10px 14px;margin-bottom:8px;background:var(--sand);cursor:pointer}
+.card.sel{background:var(--acc)}
+.card.off{opacity:.6}
+.type{font-weight:800;margin:14px 0 6px}
+.list{max-height:330px;overflow:auto;padding-right:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.order .btn{width:100%;margin-bottom:8px}
+.cart{background:#fff;border:1px solid #b9b49a;border-radius:8px;min-height:200px;padding:8px 12px;list-style:none;margin:0}
+.cart li{padding:4px 0;border-bottom:1px solid #eee}
+.tot{font-weight:800;margin-top:8px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--pri);margin-bottom:12px}
+.tabs button{border:0;background:#e8e4cc;color:var(--pri);padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;min-height:44px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff}
+.big{font-size:20px;font-weight:800;margin:4px 0}
+pre.sum{background:#fff;border:1px solid #b9b49a;border-radius:8px;padding:12px;white-space:pre-wrap;font:15px/1.5 Nunito,sans-serif;min-height:120px;margin:0}
+.dlg{position:absolute;inset:0;background:rgba(20,40,48,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}
+.box{background:#fff;color:var(--pri);border-radius:12px;padding:20px;width:min(420px,100%);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.box p{white-space:pre-line;margin:0 0 16px}
+.box .row{justify-content:flex-end;margin-top:8px}
+.btn.ghost{background:#e8e4cc;color:var(--pri)}
+@media(max-width:600px){.order,.grid2{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}.grid2 .btn{min-height:52px}}
+</style>
+<main>
+  <div class="win" id="win">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b id="title">✨ Welcome - Pixel &amp; Play Cafe</b><span id="nav"></span></div>
+    <div class="view" id="view"></div>
+    <div class="dlg" id="dlg"><div class="box" id="box"></div></div>
+  </div>
+</main>
+
+<style>
+.foot{max-width:820px;margin:0 auto;padding:0 16px 40px;color:#cfe3e0;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.foot button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+</style>
+<div class="foot"><span>Sample data from the project's database. Changes stay in this tab only.</span><button id="reset">Reset demo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({
+  users:[['john','1234',100,50],['kadijha','8241',150,80],['sara','1234',200,120],['noora','5678',130,70],['ahmed','1111',90,40],['reem','2222',110,55],['ali','3333',140,60],['fatima','4444',160,100],['saeed','5555',180,150],['laila','6666',170,95]].map((u,i)=>({id:i+1,name:u[0],pw:u[1],money:u[2],points:u[3]})),
+  games:[['Chess','Board Game',15],['Monopoly','Board Game',20],['Jenga','Board Game',15],['Scrabble','Board Game',15],['UNO','Card Game',10],['PS5 + FIFA 25','Console',45],['PS5 + Call of Duty','Console',45],['Nintendo Switch','Console',40],['Dungeons & Dragons','Role Playing',25],['VR Experience','Virtual Reality',60]].map((g,i)=>({id:i+1,name:g[0],type:g[1],price:g[2],status:'Available'})),
+  tables:[[1,2,'Upper',100,'2025-04-25 14:00'],[3,3,'Upper',150,'2025-04-26 16:00'],[10,6,'Upper',300,'2025-05-03 20:00']].map(t=>({uid:t[0],people:t[1],floor:t[2],price:t[3],date:t[4],status:'Active'})),
+  gameRes:[[1,1,'2025-04-28','14:00','15:00',15],[3,6,'2025-04-28','16:00','17:00',45]].map(g=>({uid:g[0],gid:g[1],date:g[2],start:g[3],end:g[4],price:g[5],status:'Active'})),
+  uid:null,screen:'welcome',sel:null,cart:[],summary:'',tab:0
+});
+let S=window.claude?.hot?.data?.users?window.claude.hot.data:fresh();
+window.claude?.hot?.snapshot(()=>S);
+const me=()=>S.users.find(u=>u.id===S.uid);
+const fmt=n=>(Math.round(n*100)/100).toFixed(1);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nowStr=()=>today()+' '+new Date().toTimeString().slice(0,5);
+
+// wallet logic (same as Wallet.java)
+const withdraw=a=>{const u=me();if(a<=u.money){u.money-=a;u.points+=Math.floor(a/10);return true}return false};
+const redeem=p=>{const u=me();if(u.points>=p){u.points-=p;return true}return false};
+
+// dialogs (JOptionPane)
+const dlg=$('dlg'),box=$('box');
+function msg(t){box.innerHTML='<p>'+esc(t)+'</p><div class="row"><button class="btn" id="ok">OK</button></div>';dlg.classList.add('on');$('ok').onclick=()=>dlg.classList.remove('on');$('ok').focus()}
+function ask(t,yes){box.innerHTML='<p>'+esc(t)+'</p><div class="row"><button class="btn ghost" id="no">No</button><button class="btn" id="ok">Yes</button></div>';dlg.classList.add('on');$('no').onclick=()=>dlg.classList.remove('on');$('ok').onclick=()=>{dlg.classList.remove('on');yes()};$('ok').focus()}
+function form(title,html,onOk,onChange){box.innerHTML='<p><b>'+esc(title)+'</b></p><div class="form">'+html+'</div><div class="row"><button class="btn ghost" id="no">Cancel</button><button class="btn" id="ok">OK</button></div>';dlg.classList.add('on');$('no').onclick=()=>dlg.classList.remove('on');$('ok').onclick=()=>{dlg.classList.remove('on');onOk()};if(onChange){box.querySelectorAll('select,input').forEach(e=>e.onchange=onChange);onChange()}}
+
+const titles={welcome:'✨ Welcome - Pixel & Play Cafe',login:'Login - Pixel & Play Cafe',menu:'Main Menu - Pixel & Play Cafe',order:'☕ New Order - Pixel & Play Cafe',wallet:'💰 Wallet',table:'📅 Reserve a Table',games:'🎮 Games - Pixel & Play Cafe',res:'📋 My Reservations',profile:'👤 Profile'};
+function go(s){S.screen=s;render()}
+
+const views={
+welcome:()=>`<div class="welcome"><div class="logo">🎮☕</div><h3>Welcome to <span>Pixel &amp; Play Cafe</span>!</h3><p>Your favorite spot for calm vibes, great coffee, and simple joys ✨</p><button class="btn" data-go="login">☕ Enter Cafe</button></div>`,
+login:()=>`<fieldset style="max-width:440px;margin:30px auto"><legend>🔐 User Login</legend><form class="form" id="lf"><label for="lu">👤 Username:</label><input id="lu" autocomplete="off"><label for="lp">🔑 Password:</label><input id="lp" type="password"><span></span><button class="btn">➡ Login</button></form></fieldset>`,
+menu:()=>`<h2>👋 Welcome, ${esc(me().name)}</h2><div class="grid2">${[['☕ New Order','order'],['💰 Show Wallet','wallet'],['➕ Add Balance','add'],['📅 Reserve Table','table'],['🎮 Games','games'],['📋 My Reservations','res'],['👤 Profile','profile'],['🚪 Logout','logout']].map(b=>`<button class="btn" data-go="${b[1]}">${b[0]}</button>`).join('')}</div>`,
+order:()=>{const items=[['☕ Espresso',12],['🍵 Matcha Latte',18],['🥐 Croissant',10],['🍰 Cheesecake',20],['🥤 Iced Coffee',15]];const tot=S.cart.reduce((a,i)=>a+i[1],0);
+  return `<div class="order"><fieldset><legend>📋 Menu</legend>${items.map((it,i)=>`<button class="btn" data-add="${i}">${it[0]} - ${fmt(it[1])} SAR</button>`).join('')}</fieldset>
+  <fieldset><legend>🛒 Your Order</legend><ul class="cart">${S.cart.map(i=>`<li>${esc(i[0])}</li>`).join('')||'<li style="color:#999;border:0">Tap an item to add it</li>'}</ul><div class="tot">Total: ${fmt(tot)} SAR</div></fieldset></div>
+  <div class="row"><button class="btn" id="payb">💰 Pay with Balance</button><button class="btn" id="payp">🎁 Pay with Points</button></div>`},
+wallet:()=>{const u=me();return `<div style="max-width:420px;margin:20px auto"><p class="big">💵 Balance: ${fmt(u.money)} SAR</p><p class="big">🎁 Points: ${u.points}</p>${u.points>0?`<p style="margin-top:22px"><b>Redeem your points for:</b></p><div style="display:grid;gap:10px"><button class="btn" id="conv">🔄 Convert Points to Balance</button>${u.points>=50?'<button class="btn" id="drink">☕ Redeem for Free Drink (50 points)</button>':''}</div>`:''}</div>`},
+table:()=>`<fieldset><legend>Reservation Details</legend><div class="form"><label for="tp">Number of People:</label><input id="tp" type="number" min="1" inputmode="numeric"><label for="tf">Floor:</label><select id="tf"><option>Upper</option><option>Lower</option></select><span></span><button class="btn" id="tres">✅ Reserve</button></div></fieldset><p><b>📝 Reservation Summary</b> <span style="font-size:14px">· 50 SAR per person, 10% off over 6 people</span></p><pre class="sum">${esc(S.summary)}</pre>`,
+games:()=>{let cur='';const list=S.games.slice().sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name)).map(g=>{let h='';if(g.type!==cur){cur=g.type;h+=`<div class="type">📌 ${esc(g.type)} Games</div>`}
+  return h+`<div class="card${S.sel===g.id?' sel':''}${g.status!=='Available'?' off':''}" data-g="${g.id}" tabindex="0"><b>${esc(g.name)}</b><br>Price: ${fmt(g.price)} SAR/hour<br>Status: ${g.status==='Available'?'✅':'❌'} ${g.status}</div>`}).join('');
+  return `<h2>Available Games</h2><div class="list">${list}</div><div class="row"><button class="btn" id="gres">📅 Reserve Game</button><button class="btn" id="gred">🎁 Redeem Points for Free Session</button></div>`},
+res:()=>{const t=S.tables.filter(r=>r.uid===S.uid),g=S.gameRes.filter(r=>r.uid===S.uid);
+  const tl=t.map(r=>`<div class="card" style="cursor:default">📅 Date: ${esc(r.date)}<br>👥 People: ${r.people}<br>🏢 Floor: ${r.floor}<br>💰 Price: ${fmt(r.price)} SAR</div>`).join('')||'You have no table reservations.';
+  const gl=g.map(r=>{const gm=S.games.find(x=>x.id===r.gid);return `<div class="card" style="cursor:default">🎮 Game: ${esc(gm.name)} (${esc(gm.type)})<br>📅 Date: ${r.date}<br>⏰ Time: ${r.start} - ${r.end}<br>💰 Price: ${fmt(r.price)} SAR<br>${r.status==='Redeemed with Points'?'🎁':'✅'} Status: ${r.status}</div>`}).join('')||'You have no game reservations.';
+  return `<div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab===0}" data-tab="0">Table Reservations</button><button role="tab" aria-selected="${S.tab===1}" data-tab="1">Game Reservations</button></div><div class="list">${S.tab===0?tl:gl}</div>`},
+profile:()=>`<div style="max-width:360px;margin:40px auto" class="big"><p>Username: ${esc(me().name)}</p><p>User ID: ${me().id}</p></div>`
+};
+
+function render(){
+  $('title').textContent=titles[S.screen];
+  $('nav').innerHTML=['welcome','login','menu'].includes(S.screen)?'':'<button class="back" id="bk">← Menu</button>';
+  $('view').innerHTML=views[S.screen]();
+  bind();
+}
+
+function bind(){
+  const v=$('view');
+  $('bk')&&($('bk').onclick=()=>{S.cart=[];S.summary='';go('menu')});
+  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.go;
+    if(t==='add')return addBalance();
+    if(t==='logout')return ask('Are you sure you want to logout?',()=>{S.uid=null;go('login')});
+    go(t)});
+  if(S.screen==='login'){$('lf').onsubmit=e=>{e.preventDefault();const u=$('lu').value.trim(),p=$('lp').value.trim();
+    if(!u||!p)return msg('Please enter both username and password.');
+    const f=S.users.find(x=>x.name===u&&x.pw===p);if(!f)return msg('Invalid credentials.');S.uid=f.id;go('menu')};$('lu').focus()}
+  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const it=[['☕ Espresso',12],['🍵 Matcha Latte',18],['🥐 Croissant',10],['🍰 Cheesecake',20],['🥤 Iced Coffee',15]][b.dataset.add];S.cart.push(it);render()});
+  if(S.screen==='order'){const tot=()=>S.cart.reduce((a,i)=>a+i[1],0);
+    $('payb').onclick=()=>{if(!S.cart.length)return msg('No items in order.');const t=tot();
+      if(withdraw(t)){S.cart=[];go('menu');msg(`✅ Order placed! Enjoy your items.\nRemaining Balance: ${fmt(me().money)} SAR\nYou earned ${Math.floor(t/10)} points with this order!`)}else msg('❌ Not enough balance.\nPlease add more funds.')};
+    $('payp').onclick=()=>{if(!S.cart.length)return msg('No items in order.');const need=Math.floor(tot()*10);
+      if(me().points>=need)ask(`Redeem ${need} points for this order?`,()=>{redeem(need);S.cart=[];go('menu');msg(`✅ Order placed using ${need} points!\nRemaining points: ${me().points}`)});
+      else msg(`❌ Not enough points.\nYou have: ${me().points} points\nNeeded: ${need} points`)}}
+  if(S.screen==='wallet'){$('conv')&&($('conv').onclick=()=>{const u=me();u.money+=u.points;u.points=0;render();msg('Points converted to balance. New balance: '+fmt(u.money))});
+    $('drink')&&($('drink').onclick=()=>{redeem(50);render();msg("You've redeemed 50 points for a free drink!\nShow this message to the barista.")})}
+  if(S.screen==='table')$('tres').onclick=reserveTable;
+  if(S.screen==='games'){
+    v.querySelectorAll('[data-g]').forEach(c=>{const pick=()=>{S.sel=+c.dataset.g;render()};c.onclick=pick;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+    $('gres').onclick=reserveGame;$('gred').onclick=redeemGame}
+  v.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render()});
+}
+
+function addBalance(){
+  form('💵 Enter amount to add:','<label for="amt">Amount (SAR)</label><input id="amt" type="number" min="1" inputmode="decimal" value="50">',()=>{
+    const a=parseFloat($('amt').value);if(!(a>0))return msg('Invalid amount.');me().money+=a;msg('Balance updated: '+fmt(me().money))});
+}
+
+function reserveTable(){
+  const n=parseInt($('tp').value,10),floor=$('tf').value;
+  if(isNaN(n))return msg('Invalid number format.');
+  if(n<=0)return msg('Please enter a valid number.');
+  let total=50*n;if(n>6)total*=0.9;
+  const save=st=>S.tables.unshift({uid:S.uid,people:n,floor,price:total,date:nowStr(),status:st});
+  if(me().money<total){const need=Math.floor(total*10);
+    if(me().points>=need)ask(`You don't have enough balance, but you have enough points.\nWould you like to redeem ${need} points for this reservation?`,()=>{redeem(need);save('Redeemed with Points');S.summary=`✅ Reservation Confirmed! (Redeemed with Points)\n\n- People: ${n}\n- Floor: ${floor}\n- Total Price: ${fmt(total)} SAR (Paid with points)\n- Remaining Points: ${me().points}`;render();msg('Reservation saved successfully!')});
+    else msg('Insufficient balance and points for this reservation.');
+    return}
+  withdraw(total);save('Active');
+  S.summary=`✅ Reservation Confirmed!\n\n- People: ${n}\n- Floor: ${floor}\n- Total Price: ${fmt(total)} SAR\n- Points Earned: ${Math.floor(total/10)}`;render();msg('Reservation saved successfully!');
+}
+
+const selGame=()=>S.games.find(g=>g.id===S.sel);
+function reserveGame(){
+  const g=selGame();if(!g)return msg('Please select a game first.');
+  if(g.status!=='Available')return msg('This game is not available for reservation.');
+  const hrs=[...Array(24)].map((_,i)=>String(i).padStart(2,'0')+':00');
+  const opts=s=>hrs.map(h=>`<option${h===s?' selected':''}>${h}</option>`).join('');
+  const dur=()=>{const s=parseInt($('gs').value),e=parseInt($('ge').value);return e<s?e+24-s:e-s};
+  form('Reserve '+g.name,`<label for="gd">Date</label><input id="gd" type="date" value="${today()}"><label for="gs">Start Time:</label><select id="gs">${opts('12:00')}</select><label for="ge">End Time:</label><select id="ge">${opts('13:00')}</select><span>Duration:</span><span id="gp"></span>`,()=>{
+    const d=dur(),total=d*g.price,date=$('gd').value;
+    if(d<=0)return msg('Invalid time selection. End time must be after start time.');
+    if(me().money<total)return msg('Insufficient balance. Please add funds.');
+    withdraw(total);S.gameRes.unshift({uid:S.uid,gid:g.id,date,start:$('gs').value,end:$('ge').value,price:total,status:'Active'});
+    if(date===today())g.status='Booked';
+    render();msg(`Game reserved successfully!\nYou earned ${Math.floor(total/10)} points with this reservation.`);
+  },()=>{const d=dur();$('gp').textContent=`Total Price: ${fmt(d*g.price)} SAR (for ${d} hours)`});
+}
+function redeemGame(){
+  const g=selGame();if(!g)return msg('Please select a game first.');
+  if(g.status!=='Available')return msg('This game is not available for redemption.');
+  const need=g.price*10;
+  if(me().points<need)return msg(`You don't have enough points for a free session.\nYou have: ${me().points} points\nNeeded: ${need} points`);
+  ask(`Redeem ${need} points for 1 hour of ${g.name}?`,()=>{
+    redeem(need);const n=new Date(),e=new Date(n.getTime()+3600e3),t=x=>x.toTimeString().slice(0,5);
+    S.gameRes.unshift({uid:S.uid,gid:g.id,date:today(),start:t(n),end:t(e),price:0,status:'Redeemed with Points'});g.status='Booked';render();
+    msg(`Free game session redeemed successfully!\nYou can play ${g.name} for 1 hour.\nRemaining points: ${me().points}`)});
+}
+
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(S.screen!=='login'){S.uid=null;go('login')}$('lu').value=c.dataset.u;$('lp').value=c.dataset.p;$('win').scrollIntoView({behavior:'smooth',block:'start'})});
+$('reset').onclick=()=>{S=fresh();render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+render();
+}
+</script>
+</body>
+</html>
