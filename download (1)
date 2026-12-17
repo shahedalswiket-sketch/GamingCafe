@@ -1,0 +1,15 @@
+# Local database password - never commit
+db.properties
+
+# Build output
+target/
+out/
+build/
+*.class
+
+# IDE
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+.DS_Store
